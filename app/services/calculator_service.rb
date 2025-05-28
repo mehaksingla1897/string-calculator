@@ -9,7 +9,10 @@ class CalculatorService
 		is_negative_num = false
 		str.each_char.with_index do |ch, index|
 			unless ("0".."9").include?(ch)
-				num_arr << combine_string_arr_into_num(positive_num) if positive_num.present?
+				if positive_num.present?
+          val = combine_string_arr_into_num(positive_num)
+          num_arr << val if val < 1000
+        end
 				negative_num_arr << (combine_string_arr_into_num(negative_num) * -1) if negative_num.present?
 				negative_num = []
 				positive_num = []
@@ -25,9 +28,17 @@ class CalculatorService
 				last_ch_index = index
 			end
 		end
+
 		raise "Input String Invalid" if last_ch_index != str.length - 1
+
+		if is_negative_num
+      negative_num_arr << (combine_string_arr_into_num(negative_num) * -1)
+    else
+      val = combine_string_arr_into_num(positive_num)
+      num_arr << val if val < 1000
+    end
+    
     raise "Negative numbers are not allowed. i.e #{negative_num_arr.inspect}" if negative_num_arr.present?
-		num_arr << combine_string_arr_into_num(positive_num) if positive_num.present?
 		num_arr.sum
 	end
 
