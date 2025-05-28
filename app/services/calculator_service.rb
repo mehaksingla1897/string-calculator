@@ -1,4 +1,5 @@
 class CalculatorService
+
 	def add str
 		return 0 if str == ""
 		num_arr = []
@@ -37,8 +38,9 @@ class CalculatorService
       val = combine_string_arr_into_num(positive_num)
       num_arr << val if val < 1000
     end
-    
+
     raise "Negative numbers are not allowed. i.e #{negative_num_arr.inspect}" if negative_num_arr.present?
+    
 		num_arr.sum
 	end
 

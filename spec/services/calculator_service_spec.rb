@@ -36,6 +36,14 @@ RSpec.describe CalculatorService do
           expect(e.message).to include("Input String Invalid")
         end
       end
+
+      it 'raise error when contail ; in last' do
+        begin
+          CalculatorService.new.add("100,45,2;\n;")
+        rescue Exception => e
+          expect(e.message).to include("Input String Invalid")
+        end
+      end
     end
 
     context 'when string contains negative number' do 
