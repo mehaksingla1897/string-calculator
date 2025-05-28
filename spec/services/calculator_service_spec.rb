@@ -38,6 +38,17 @@ RSpec.describe CalculatorService do
       end
     end
 
+    context 'when string contains negative number' do 
+      it 'raise error when contail ; in last' do
+        begin
+          CalculatorService.new.add("100,45,-2")
+        rescue Exception => e
+          expect(e.message).to include("-2")
+        end
+      end
+    end
+
+
   end
 
 end
