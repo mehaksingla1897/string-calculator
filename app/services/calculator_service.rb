@@ -3,6 +3,7 @@ class CalculatorService
 		return 0 if str == ""
 		num_arr = []
 		positive_num = []
+		last_ch_index = 0
 		str.each_char.with_index do |ch, index|
 			unless ("0".."9").include?(ch)
 				num_arr << combine_string_arr_into_num(positive_num) if positive_num.present?
@@ -10,7 +11,9 @@ class CalculatorService
 				next
 			end
 			positive_num << ch.to_i
+			last_ch_index = index
 		end
+		raise "Input String Invalid" if last_ch_index != str.length - 1
 		num_arr << combine_string_arr_into_num(positive_num) if positive_num.present?
 		num_arr.sum
 	end
